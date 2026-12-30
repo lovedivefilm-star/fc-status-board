@@ -359,7 +359,7 @@ if(HOME)home();else (async()=>{
   }
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadBoard()});
   await loadBoard();
-  setInterval(()=>{if(!document.hidden)loadBoard()},60000);
+  setInterval(()=>{if(!document.hidden)loadBoard()},30000);
 })();
 }
 </script>
