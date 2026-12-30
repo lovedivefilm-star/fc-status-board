@@ -92,7 +92,7 @@ footer{padding:24px 0 48px;font-size:14px;color:var(--soft)}
 <div class="stale" id="stale" hidden><div class="in" id="staletext"></div></div>
 <main>
   <section id="focus" hidden><div class="in"><h2>지금 주력하는 카드</h2><div class="lead" id="lead"></div><div class="rest" id="restbox" hidden><h3>번갈아 만드는 카드</h3><table id="rest"></table></div>
-    <p class="soft" style="font-size:14px;margin-top:12px">강화 몫은 지난 4시간에 강화한 횟수로 셌습니다. 한 장 남는 돈은 오늘 만든 카드의 평균이고, 산 값과 재료비를 빼고 판 값의 80%로 셌습니다.</p></div></section>
+    <p class="soft" style="font-size:14px;margin-top:12px">강화 몫은 최근 2시간 강화 횟수로 셌습니다. 한 장 남는 돈은 오늘 만든 카드의 평균이고, 산 값과 재료비를 빼고 판 값의 80%로 셌습니다.</p></div></section>
   <section class="zone" id="plan" hidden><div class="in two">
     <div><h2>지금 전략</h2><ul id="strategy"></ul></div>
     <div><h2>어떻게 바꿨나</h2><ul class="log" id="changes"></ul><details id="autobox"><summary>설정이 바뀐 기록 모두 보기 (이틀)</summary><ul class="log" id="autolog"></ul></details></div>
@@ -225,7 +225,7 @@ function drawEarn(p,w,r,q){      // 맨 위 — 오늘 장사로 번 돈 하나,
 }
 const grades=l=>l.map(g=>g+'강').join(', ');
 function drawFocus(){
-  const all=B.focus||[],main=all.filter((c,i)=>i<3&&(c.share>=10||(i===0&&c.share>0))),rest=all.filter(c=>!main.includes(c));$('focus').hidden=!main.length;
+  const all=B.focus||[],main=all.filter((c,i)=>i<4&&(c.share>=10||(i===0&&c.share>0))),rest=all.filter(c=>!main.includes(c));$('focus').hidden=!main.length;
   const price=l=>l.filter(x=>x[1]!=null).map(([g,v])=>`${g}강 ${won(v)}`),left=c=>[c.waiting?`강화할 것 ${n(c.waiting)}장`:'',c.done?`걸 것 ${n(c.done)}장`:'',c.selling?`판매 중 ${n(c.selling)}장`:'',c.sold?`팔림 ${n(c.sold)}장`:''].filter(Boolean).join(', ')||'없음';
   $('lead').replaceChildren(...main.map(c=>h('article',{},h('h3',{},c.card),h('p',{},`${c.buy.length?grades(c.buy.map(x=>x[0]))+'을 사서 ':''}${grades(c.goals)}으로 만들어 팝니다`),
     h('div',{class:'share',role:'img','aria-label':`강화의 ${c.share}%`},h('i',{style:`width:${c.share}%`})),h('p',{class:'soft num'},`지금 강화의 ${c.share}%`),
